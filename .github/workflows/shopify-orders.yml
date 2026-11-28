@@ -1,0 +1,14 @@
+# Ręcznie: lista ostatnich zamówień Shopify (do sprawdzania płatności Zendrop).
+name: Shopify – ostatnie zamówienia
+on: workflow_dispatch
+jobs:
+  orders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/shopify-orders.mjs
+        env:
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
